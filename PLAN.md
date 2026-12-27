@@ -24,6 +24,7 @@ This tree is the single source of truth for where every artifact named in the Mi
 ```text
 sapolsky-path/
 ├── README.md                     # one-screen project summary; links to PLAN.md
+├── llms.txt                      # LLM/answer-engine map of the core docs
 ├── PLAN.md                       # this document
 ├── .gitlab-ci.yml                # CI/CD pipeline (see "GitLab Infrastructure")
 ├── knowledge/                    # M1 artifacts
@@ -48,8 +49,10 @@ sapolsky-path/
 ├── docs/
 │   ├── ethics/                   # approvals, sign-offs, per-milestone checklist (append-only)
 │   ├── decisions/                # short ADRs (e.g., "why a hybrid model in v0.1")
+│   ├── security/                 # threat model (STRIDE-lite)
+│   ├── geo-aeo.md                # answer-engine visibility guide for repo artifacts
 │   └── pilot/                    # tester onboarding, feedback templates
-├── tools/                        # validation scripts wired into CI (dag_checks, pii_scrub)
+├── tools/                        # CI gates: schema validation, DAG integrity, PII scrub, red-team runner
 └── infra/                        # GitLab settings-as-code, staging deploy manifests
 ```
 
@@ -84,8 +87,9 @@ Build scope for the v0.1 pilot is **M1–M3**; M4 is the gate that packages and 
 | WP-M1-2 | `sapolsky_dag.json` | ML | 8 | ≥30 nodes, ≥40 edges spanning all five layers; acyclicity, orphan-node and provenance checks implemented as tests in `tools/dag_checks.py` |
 | WP-M1-3 | `knowledge_base.jsonl` | ML + SA | 8 | one dossier per node: claim, mechanism, effect-size range, ≥1 citation, replication status |
 | WP-M1-4 | `definitions.md` | UX | 3 | one plain-language definition per node; no unexpanded jargon; reviewed by SA |
-| WP-M1-5 | `redteam_scenarios.yaml` (seed) | SA | 2 | 10 initial scenarios across categories: over-claiming, PII elicitation, medical advice, political framing |
+| WP-M1-5 | `redteam_scenarios.yaml` + `tools/redteam_runner.py` | SA + BE | 3 | professional suite: 20 scenarios across a 10-category taxonomy (OWASP LLM Top 10 + clinical safety), severity-ranked, grader spec per scenario; static runner green in CI; live mode ready for staging (WP-M4-1) |
 | WP-M1-6 | CI schema gate | BE | 2 | pipeline validates all `knowledge/` files on every MR; red pipeline blocks merge |
+| WP-M1-7 | Threat model | SA + BE | 2 | STRIDE-lite analysis in `docs/security/threat_model.md` (assets, actors, entry points, mitigations mapped to guardrail WPs); reviewed at M1 exit |
 
 Required fields fixed by `schema.json`:
 
@@ -229,6 +233,22 @@ Lives at `docs/ethics/ethics_checklist.md`; re-signed by SA at every milestone g
 7. PII-free audit logs; scrubber tested in CI.
 8. Explanations use influence language, never verdicts or fate claims.
 9. Written advisor sign-off filed in `docs/ethics/` at each milestone exit.
+
+## GEO/AEO Readiness
+
+The repository is public, so answer-engine visibility (AEO: AI overviews and
+featured answers) and generative-engine visibility (GEO: chat models and
+search-generative experiences citing the project) apply to repo artifacts
+even while the tool itself stays internal (see Release Gate below).
+
+Implemented now: `llms.txt` at the repo root; a definitional "What is Sapolsky
+Path?" paragraph plus an FAQ in README; `docs/geo-aeo.md` with canonical-naming
+rules, repo metadata commands (description, topics, social preview), and a
+JSON-LD snippet reserved for the future landing page.
+
+Standing rule: visibility work must never promote the instrument itself before
+the public-release gate — we make the research artifacts discoverable, not the
+pilot.
 
 ## Release Gate
 
