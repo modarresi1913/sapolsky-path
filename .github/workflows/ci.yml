@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lint and test dependencies
+        run: pip install ruff yamllint pytest
+      - name: Lint
+        run: |
+          ruff check tools
+          yamllint .
+      - name: Validate knowledge artifacts
+        run: |
+          python tools/validate_schema.py knowledge/
+          python tools/dag_checks.py knowledge/sapolsky_dag.json
+      - name: Tests
+        run: pytest tools engine services -q || test $? -eq 5
+      - name: PII scrubber self-test
+        run: python tools/pii_scrub_selftest.py

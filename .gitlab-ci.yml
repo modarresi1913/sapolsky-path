@@ -1,0 +1,52 @@
+include:
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+stages:
+  - lint
+  - validate
+  - test
+  - security
+  - build
+  - deploy
+
+lint:
+  stage: lint
+  script:
+    - pip install ruff yamllint
+    - ruff check tools
+    - yamllint .
+
+validate:
+  stage: validate
+  script:
+    - python tools/validate_schema.py knowledge/
+    - python tools/dag_checks.py knowledge/sapolsky_dag.json
+
+test:
+  stage: test
+  script:
+    - pip install pytest
+    - pytest tools engine services -q || test $? -eq 5
+
+security:
+  stage: security
+  script:
+    - python tools/pii_scrub_selftest.py
+
+build:
+  stage: build
+  script:
+    - |
+      if [ -f Dockerfile ]; then
+        docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA" .
+        docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+      else
+        echo "Dockerfile lands with the services (WP-M3); build stage is a no-op for now."
+      fi
+
+deploy-staging:
+  stage: deploy
+  environment: staging
+  when: manual
+  script:
+    - ./infra/deploy_staging.sh
