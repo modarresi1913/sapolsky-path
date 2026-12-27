@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sapolsky Path knowledge artifacts",
+  "description": "Defines the canonical causal-graph document: nodes (causal factors across the five Sapolsky time-scale layers plus the terminal behavior node) and edges (influence links with full provenance). Every node and edge must carry an evidence_level, a replication_flag, and at least one source citation (DOI where available). Evidence levels: A meta-analysis/preregistered review, B preregistered large-N experimental or longitudinal, C observational or smaller-N, D animal/in-vitro/model, E theory or definitional (never presented as empirical).",
+  "type": "object",
+  "required": ["nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": { "$ref": "#/$defs/meta" },
+    "nodes": {
+      "type": "array",
+      "minItems": 30,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "minItems": 40,
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "layer": {
+      "enum": ["S1", "S2", "S3", "S4", "S5", "BEHAVIOR"],
+      "description": "S1 neurons (seconds before), S2 hormones and state (hours-days), S3 development (years), S4 genes and evolution (generations), S5 ecology and culture (decades-centuries), BEHAVIOR the terminal focal act."
+    },
+    "evidence_level": {
+      "enum": ["A", "B", "C", "D", "E"],
+      "description": "A meta-analysis or preregistered systematic review; B preregistered large-N experimental or longitudinal; C observational or smaller-N; D animal, in-vitro, or computational model; E theory, definitional, or philosophical argument."
+    },
+    "replication_flag": {
+      "enum": ["replicated", "mixed", "failed", "untested"]
+    },
+    "citation": {
+      "type": "object",
+      "required": ["citation"],
+      "additionalProperties": false,
+      "properties": {
+        "citation": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "doi": { "type": "string", "pattern": "^10\\.[0-9]{4,9}/\\S+$" },
+        "url": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "source": {
+      "oneOf": [
+        { "$ref": "#/$defs/citation" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/citation" }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "layer", "label", "evidence_level", "replication_flag", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^(S[1-5]|BEHAVIOR)-[a-z0-9-]+$" },
+        "layer": { "$ref": "#/$defs/layer" },
+        "label": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "evidence_level": { "$ref": "#/$defs/evidence_level" },
+        "replication_flag": { "$ref": "#/$defs/replication_flag" },
+        "source": { "$ref": "#/$defs/source" },
+        "uncertainty_note": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to", "weight", "confidence", "evidence_level", "replication_flag", "source", "mechanism"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "string", "pattern": "^(S[1-5]|BEHAVIOR)-[a-z0-9-]+$" },
+        "to": { "type": "string", "pattern": "^(S[1-5]|BEHAVIOR)-[a-z0-9-]+$" },
+        "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evidence_level": { "$ref": "#/$defs/evidence_level" },
+        "replication_flag": { "$ref": "#/$defs/replication_flag" },
+        "source": { "$ref": "#/$defs/source" },
+        "mechanism": { "type": "string", "minLength": 10, "maxLength": 300 }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "updated": { "type": "string" },
+        "note": { "type": "string", "maxLength": 500 }
+      }
+    }
+  }
+}

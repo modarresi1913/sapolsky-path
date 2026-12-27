@@ -31,6 +31,9 @@ def check(data, errors):
         if nid in ids:
             errors.append(f"duplicate node id: {nid}")
         ids.add(nid)
+        layer = node.get("layer")
+        if layer and not nid.startswith(f"{layer}-"):
+            errors.append(f"node {nid}: id does not start with its layer prefix '{layer}-'")
         for field in REQUIRED_PROVENANCE:
             if not node.get(field):
                 errors.append(f"node {nid}: missing '{field}' (provenance)")

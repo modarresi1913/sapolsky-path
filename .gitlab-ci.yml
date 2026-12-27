@@ -19,6 +19,7 @@ lint:
 validate:
   stage: validate
   script:
+    - pip install jsonschema
     - python tools/validate_schema.py knowledge/
     - python tools/dag_checks.py knowledge/sapolsky_dag.json
 

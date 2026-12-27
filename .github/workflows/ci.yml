@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install lint and test dependencies
-        run: pip install ruff yamllint pytest
+        run: pip install ruff yamllint pytest jsonschema
       - name: Lint
         run: |
           ruff check tools
