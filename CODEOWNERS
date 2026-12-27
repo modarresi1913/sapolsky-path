@@ -1,0 +1,7 @@
+# Role handles: replace with real usernames during team onboarding
+# (README.md, setup checklist). CODEOWNERS works on both GitHub and GitLab.
+*                             @backend-lead
+/knowledge/                   @science-advisor @backend-lead
+/services/ethical_guardrail/  @science-advisor @backend-lead
+/docs/ethics/                 @science-advisor
+/PLAN.md                      @science-advisor
