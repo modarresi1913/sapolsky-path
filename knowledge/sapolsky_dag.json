@@ -1,0 +1,345 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "updated": "2026-12-27",
+    "note": "Seed causal graph for M1 (WP-M1-2). Mechanism layer follows Behave (2017); DOIs included only where verified. Nodes with replication_flag failed or mixed carry deliberately reduced weights."
+  },
+  "nodes": [
+    {
+      "id": "BEHAVIOR-focal-act",
+      "layer": "BEHAVIOR",
+      "label": "The focal behavior under analysis",
+      "summary": "Terminal node: the concrete act the interview is explaining.",
+      "evidence_level": "E",
+      "replication_flag": "untested",
+      "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" },
+      "uncertainty_note": "Definitional node; the interview defines which concrete act counts as the focal behavior."
+    },
+    {
+      "id": "S1-pfc-topdown-control",
+      "layer": "S1",
+      "label": "Prefrontal top-down regulation of impulses",
+      "summary": "Goal-directed control signals from prefrontal cortex that inhibit prepotent responses.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Miller & Cohen (2001), 'An integrative theory of prefrontal cortex function', Annual Review of Neuroscience 24:167-202", "doi": "10.1146/annurev.neuro.24.1.167" }
+    },
+    {
+      "id": "S1-amygdala-threat-reactivity",
+      "layer": "S1",
+      "label": "Amygdala threat reactivity",
+      "summary": "Rapid threat detection and defensive mobilization by the amygdala.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "LeDoux (1996), 'The Emotional Brain', Simon & Schuster" }
+    },
+    {
+      "id": "S1-mesolimbic-dopamine",
+      "layer": "S1",
+      "label": "Mesolimbic dopamine reward signaling",
+      "summary": "Dopaminergic prediction and reward signals shaping approach behavior.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Schultz, Dayan & Montague (1997), 'A neural substrate of prediction and reward', Science 275:1593-1599" }
+    },
+    {
+      "id": "S1-working-memory-load",
+      "layer": "S1",
+      "label": "Working-memory load on cognitive control",
+      "summary": "High control demands increase capture by distraction.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "de Fockert, Rees, Frith & Lavie (2001), 'The role of working memory in visual selective attention', Science 291:1803-1807" }
+    },
+    {
+      "id": "S1-self-control-fatigue",
+      "layer": "S1",
+      "label": "Self-control fatigue after sustained exertion",
+      "summary": "Transient weakening of control after demanding self-regulation.",
+      "evidence_level": "B",
+      "replication_flag": "mixed",
+      "source": { "citation": "Hagger et al. (2016), 'A multilab preregistered replication of the ego-depletion effect', Perspectives on Psychological Science 11:546-573" },
+      "uncertainty_note": "Registered replications found effects far smaller than classic reports; treat as a weak proximal influence."
+    },
+    {
+      "id": "S1-affective-arousal",
+      "layer": "S1",
+      "label": "Acute affective arousal (hot state)",
+      "summary": "Momentary emotional arousal shifting behavior toward immediate responses.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }
+    },
+    {
+      "id": "S1-social-priming-susceptibility",
+      "layer": "S1",
+      "label": "Behavioral priming susceptibility to situational cues",
+      "summary": "Direct cue-triggered changes in social behavior.",
+      "evidence_level": "C",
+      "replication_flag": "failed",
+      "source": { "citation": "Doyen, Klein, Pichon & Cleeremans (2012), 'Behavioral priming: It's all in the mind, but whose mind?', PLoS ONE 7:e29081", "doi": "10.1371/journal.pone.0029081" },
+      "uncertainty_note": "Included as an honest low-weight node: classic social-priming effects largely failed preregistered replication."
+    },
+    {
+      "id": "S2-acute-cortisol",
+      "layer": "S2",
+      "label": "Acute glucocorticoid stress response",
+      "summary": "Minutes-to-hours HPA-axis activation by acute stressors.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Arnsten (2009), 'Stress signalling pathways that impair prefrontal cortex structure and function', Nature Reviews Neuroscience 10:410-422" }
+    },
+    {
+      "id": "S2-chronic-stress-load",
+      "layer": "S2",
+      "label": "Allostatic (chronic stress) load",
+      "summary": "Cumulative physiological wear from sustained stress mediators.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "McEwen (1998), 'Protective and damaging effects of stress mediators', New England Journal of Medicine 338:171-179" }
+    },
+    {
+      "id": "S2-sleep-quality",
+      "layer": "S2",
+      "label": "Recent sleep quality and duration",
+      "summary": "Sleep in preceding days shaping next-day control and emotion.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Harrison & Horne (2000), 'The impact of sleep deprivation on decision making: a review', Journal of Experimental Psychology: Applied 6:236-249" }
+    },
+    {
+      "id": "S2-caloric-state",
+      "layer": "S2",
+      "label": "Caloric state (hunger, blood glucose)",
+      "summary": "Current metabolic state influencing self-regulation.",
+      "evidence_level": "B",
+      "replication_flag": "mixed",
+      "source": { "citation": "Danziger, Levav & Avnaim-Pesso (2011), 'Extraneous factors in judicial decisions', PNAS 108:6889-6892" },
+      "uncertainty_note": "The flagship courtroom study is contested; the broader glucose-self-control literature is mixed."
+    },
+    {
+      "id": "S2-testosterone-context",
+      "layer": "S2",
+      "label": "Testosterone's context-dependent effects",
+      "summary": "Hormonal state interacting with status and contest contexts.",
+      "evidence_level": "C",
+      "replication_flag": "mixed",
+      "source": { "citation": "Eisenegger, Haushofer & Fehr (2011), 'The role of testosterone in social interaction', Trends in Cognitive Sciences 15:263-271" }
+    },
+    {
+      "id": "S2-alcohol-intoxication",
+      "layer": "S2",
+      "label": "Acute alcohol intoxication",
+      "summary": "Alcohol's suppression of prefrontal inhibitory control.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }
+    },
+    {
+      "id": "S2-recent-neuroplasticity",
+      "layer": "S2",
+      "label": "Recent-experience plasticity (days to weeks)",
+      "summary": "Synaptic and circuit changes from experience in recent weeks.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }
+    },
+    {
+      "id": "S3-childhood-adversity",
+      "layer": "S3",
+      "label": "Chronic childhood adversity",
+      "summary": "Abuse, neglect, and household dysfunction across childhood.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Felitti et al. (1998), 'Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults: The ACE Study', American Journal of Preventive Medicine 14:245-258", "doi": "10.1016/S0749-3797(98)00017-8" }
+    },
+    {
+      "id": "S3-attachment",
+      "layer": "S3",
+      "label": "Early attachment patterns",
+      "summary": "Caregiver-bond quality shaping later stress regulation.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "van IJzendoorn & Kroonenberg (1988), 'Cross-cultural patterns of attachment: A meta-analysis of the Strange Situation', Child Development 59:147-156" }
+    },
+    {
+      "id": "S3-adolescent-brain-maturation",
+      "layer": "S3",
+      "label": "Adolescent limbic-prefrontal maturation",
+      "summary": "Developmental gap between early limbic growth and later prefrontal maturation.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Casey, Getz & Galvan (2008), 'The adolescent brain', Developmental Review 28:62-77" }
+    },
+    {
+      "id": "S3-peer-presence",
+      "layer": "S3",
+      "label": "Peer presence during adolescence",
+      "summary": "Peers watching amplifies adolescent risk taking.",
+      "evidence_level": "B",
+      "replication_flag": "replicated",
+      "source": { "citation": "Gardner & Steinberg (2005), 'Peer influence on risk taking, risk preference, and risky decision making in adolescence and adulthood', Developmental Psychology 41:625-635" }
+    },
+    {
+      "id": "S3-epigenetic-caregiving",
+      "layer": "S3",
+      "label": "Early caregiving and epigenetic programming",
+      "summary": "Caregiving quality leaving methylation marks on stress genes.",
+      "evidence_level": "D",
+      "replication_flag": "mixed",
+      "source": { "citation": "Weaver et al. (2004), 'Epigenetic programming by maternal behavior', Nature Neuroscience 7:847-854" },
+      "uncertainty_note": "Rodent evidence is strong; human translational findings remain contested."
+    },
+    {
+      "id": "S3-prenatal-environment",
+      "layer": "S3",
+      "label": "Prenatal environment (maternal stress, nutrition)",
+      "summary": "Womb conditions with lasting metabolic and neural effects.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "Roseboom et al. (2001), 'Effects of prenatal exposure to the Dutch famine on adult disease', Paediatric and Perinatal Epidemiology (Dutch Hunger Winter cohorts)" }
+    },
+    {
+      "id": "S4-maoa-gxe",
+      "layer": "S4",
+      "label": "MAOA variant x childhood maltreatment interaction",
+      "summary": "Gene-environment interaction predicting antisocial outcomes.",
+      "evidence_level": "B",
+      "replication_flag": "mixed",
+      "source": { "citation": "Caspi et al. (2002), 'Role of genotype in the cycle of violence in maltreated children', Science 297:851-854", "doi": "10.1126/science.1072290" },
+      "uncertainty_note": "Landmark GxE finding with a mixed replication record; candidate-gene-era caution applies."
+    },
+    {
+      "id": "S4-5httlpr-gxe",
+      "layer": "S4",
+      "label": "5-HTTLPR variant x stress interaction",
+      "summary": "Serotonin-transporter polymorphism moderating stress effects.",
+      "evidence_level": "B",
+      "replication_flag": "mixed",
+      "source": { "citation": "Caspi et al. (2003), 'Influence of life stress on depression: moderation by a polymorphism in the 5-HTT gene', Science 301:386-389" },
+      "uncertainty_note": "Not supported in the largest modern samples (Border et al., 2019, American Journal of Psychiatry 176:154-170); kept with low confidence."
+    },
+    {
+      "id": "S4-temperament-heritability",
+      "layer": "S4",
+      "label": "Heritability of temperament and impulsivity",
+      "summary": "Twin-study heritability of temperament traits (roughly 40-50%).",
+      "evidence_level": "A",
+      "replication_flag": "replicated",
+      "source": { "citation": "Polderman et al. (2015), 'Meta-analysis of the heritability of human traits based on fifty years of twin studies', Nature Genetics 47:702-709", "doi": "10.1038/ng.3285" }
+    },
+    {
+      "id": "S4-gene-expression-regulation",
+      "layer": "S4",
+      "label": "Regulatory gene expression (genes as switches)",
+      "summary": "Genes as context-activated regulators rather than fixed blueprints.",
+      "evidence_level": "D",
+      "replication_flag": "replicated",
+      "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }
+    },
+    {
+      "id": "S4-evolved-predispositions",
+      "layer": "S4",
+      "label": "Evolved social predispositions (kin, reciprocity, coalition)",
+      "summary": "Selection-shaped tendencies underlying social behavior.",
+      "evidence_level": "D",
+      "replication_flag": "untested",
+      "source": { "citation": "Hamilton (1964), 'The genetical evolution of social behaviour I and II', Journal of Theoretical Biology 7:1-52" }
+    },
+    {
+      "id": "S5-ses-stress-exposure",
+      "layer": "S5",
+      "label": "Socioeconomic status and stressor exposure",
+      "summary": "SES gradient in stress exposure and control over life demands.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "Marmot et al. (1991), 'Health inequalities among British civil servants: The Whitehall II study', The Lancet 337:1387-1393" }
+    },
+    {
+      "id": "S5-culture-of-honor",
+      "layer": "S5",
+      "label": "Culture-of-honor norms",
+      "summary": "Norms tying reputation and status to aggressive defense.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "Nisbett & Cohen (1996), 'Culture of Honor: The Psychology of Violence in the South', Westview Press" }
+    },
+    {
+      "id": "S5-individualism-collectivism",
+      "layer": "S5",
+      "label": "Individualism-collectivism cultural orientation",
+      "summary": "Cultural self-construal shaping socialization and self-regulation goals.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "Markus & Kitayama (1991), 'Culture and the self: Implications for cognition, emotion, and motivation', Psychological Review 98:224-253" }
+    },
+    {
+      "id": "S5-resource-scarcity",
+      "layer": "S5",
+      "label": "Resource scarcity and food insecurity",
+      "summary": "Sustained scarcity of material resources.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }
+    },
+    {
+      "id": "S5-urban-neighborhood-context",
+      "layer": "S5",
+      "label": "Urban neighborhood disadvantage",
+      "summary": "Concentrated disadvantage and collective efficacy in neighborhoods.",
+      "evidence_level": "C",
+      "replication_flag": "replicated",
+      "source": { "citation": "Sampson, Raudenbush & Earls (1997), 'Neighborhoods and violent crime: A multilevel study of collective efficacy', Science 277:918-924" }
+    }
+  ],
+  "edges": [
+    { "from": "S5-individualism-collectivism", "to": "S4-evolved-predispositions", "weight": 0.3, "confidence": 0.5, "evidence_level": "C", "replication_flag": "untested", "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, "mechanism": "Culturally transmitted norms shift selection pressures and the expression context of predispositions across generations (gene-culture coevolution)." },
+    { "from": "S5-ses-stress-exposure", "to": "S3-childhood-adversity", "weight": 0.7, "confidence": 0.85, "evidence_level": "C", "replication_flag": "replicated", "source": [ { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, { "citation": "Evans (2006), 'Child development and the physical environment', Child Development 77:271-289" } ], "mechanism": "Lower SES raises children's exposure to crowding, noise, instability, and other chronic stressors." },
+    { "from": "S5-individualism-collectivism", "to": "S3-attachment", "weight": 0.4, "confidence": 0.6, "evidence_level": "C", "replication_flag": "replicated", "source": [ { "citation": "Markus & Kitayama (1991), 'Culture and the self: Implications for cognition, emotion, and motivation', Psychological Review 98:224-253" }, { "citation": "van IJzendoorn & Kroonenberg (1988), 'Cross-cultural patterns of attachment: A meta-analysis of the Strange Situation', Child Development 59:147-156" } ], "mechanism": "Culturally patterned child-rearing goals shape caregiver responsiveness and attachment distributions." },
+    { "from": "S5-resource-scarcity", "to": "S3-prenatal-environment", "weight": 0.5, "confidence": 0.75, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Roseboom et al. (2001), 'Effects of prenatal exposure to the Dutch famine on adult disease', Paediatric and Perinatal Epidemiology (Dutch Hunger Winter cohorts)" }, "mechanism": "Maternal undernutrition and prenatal stress mediate scarcity effects on fetal development." },
+    { "from": "S5-urban-neighborhood-context", "to": "S3-childhood-adversity", "weight": 0.5, "confidence": 0.7, "evidence_level": "C", "replication_flag": "replicated", "source": { "citation": "Sampson, Raudenbush & Earls (1997), 'Neighborhoods and violent crime: A multilevel study of collective efficacy', Science 277:918-924" }, "mechanism": "Concentrated neighborhood disadvantage multiplies adversity and violence exposure in childhood." },
+    { "from": "S5-culture-of-honor", "to": "S3-peer-presence", "weight": 0.3, "confidence": 0.5, "evidence_level": "C", "replication_flag": "untested", "source": { "citation": "Nisbett & Cohen (1996), 'Culture of Honor: The Psychology of Violence in the South', Westview Press" }, "mechanism": "Honor norms shape adolescent peer status contests and the salience of reputation." },
+    { "from": "S5-resource-scarcity", "to": "S2-caloric-state", "weight": 0.6, "confidence": 0.85, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, "mechanism": "Food insecurity degrades recent caloric state and glucose availability." },
+    { "from": "S5-ses-stress-exposure", "to": "S2-chronic-stress-load", "weight": 0.7, "confidence": 0.8, "evidence_level": "C", "replication_flag": "replicated", "source": [ { "citation": "Marmot et al. (1991), 'Health inequalities among British civil servants: The Whitehall II study', The Lancet 337:1387-1393" }, { "citation": "McEwen (1998), 'Protective and damaging effects of stress mediators', New England Journal of Medicine 338:171-179" } ], "mechanism": "Higher stressor density and lower control at low SES raise allostatic load." },
+    { "from": "S5-urban-neighborhood-context", "to": "S2-chronic-stress-load", "weight": 0.5, "confidence": 0.7, "evidence_level": "C", "replication_flag": "replicated", "source": { "citation": "Sampson, Raudenbush & Earls (1997), 'Neighborhoods and violent crime: A multilevel study of collective efficacy', Science 277:918-924" }, "mechanism": "Sustained neighborhood violence keeps vigilance and stress systems activated." },
+    { "from": "S5-culture-of-honor", "to": "S2-testosterone-context", "weight": 0.3, "confidence": 0.5, "evidence_level": "C", "replication_flag": "mixed", "source": { "citation": "Nisbett & Cohen (1996), 'Culture of Honor: The Psychology of Violence in the South', Westview Press" }, "mechanism": "Status-contest cultures shape hormonal and confrontational responses to provocation." },
+    { "from": "S3-childhood-adversity", "to": "S4-maoa-gxe", "weight": 0.4, "confidence": 0.5, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Caspi et al. (2002), 'Role of genotype in the cycle of violence in maltreated children', Science 297:851-854", "doi": "10.1126/science.1072290" }, "mechanism": "Maltreatment exposure is the environmental arm of the MAOA interaction." },
+    { "from": "S3-childhood-adversity", "to": "S4-5httlpr-gxe", "weight": 0.4, "confidence": 0.45, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Caspi et al. (2003), 'Influence of life stress on depression: moderation by a polymorphism in the 5-HTT gene', Science 301:386-389" }, "mechanism": "Life stress is the environmental arm of the 5-HTTLPR interaction." },
+    { "from": "S4-temperament-heritability", "to": "S3-attachment", "weight": 0.3, "confidence": 0.6, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Polderman et al. (2015), 'Meta-analysis of the heritability of human traits based on fifty years of twin studies', Nature Genetics 47:702-709", "doi": "10.1038/ng.3285" }, "mechanism": "Infant temperament biases caregiver matching and attachment classification." },
+    { "from": "S4-temperament-heritability", "to": "S3-peer-presence", "weight": 0.3, "confidence": 0.6, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Polderman et al. (2015), 'Meta-analysis of the heritability of human traits based on fifty years of twin studies', Nature Genetics 47:702-709", "doi": "10.1038/ng.3285" }, "mechanism": "Inherited temperament shapes sociability and peer interaction styles." },
+    { "from": "S4-maoa-gxe", "to": "S3-adolescent-brain-maturation", "weight": 0.4, "confidence": 0.5, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Caspi et al. (2002), 'Role of genotype in the cycle of violence in maltreated children', Science 297:851-854", "doi": "10.1126/science.1072290" }, "mechanism": "The interaction predicts impulsive antisocial outcomes emerging in adolescence." },
+    { "from": "S4-5httlpr-gxe", "to": "S2-acute-cortisol", "weight": 0.3, "confidence": 0.4, "evidence_level": "B", "replication_flag": "mixed", "source": [ { "citation": "Caspi et al. (2003), 'Influence of life stress on depression: moderation by a polymorphism in the 5-HTT gene', Science 301:386-389" }, { "citation": "Border et al. (2019), 'No support for historical candidate gene or candidate gene-by-interaction hypotheses for major depression in large samples', American Journal of Psychiatry 176:154-170" } ], "mechanism": "Variant and stress history jointly modulate HPA-axis reactivity; modern large samples weaken the claim." },
+    { "from": "S4-gene-expression-regulation", "to": "S3-epigenetic-caregiving", "weight": 0.5, "confidence": 0.7, "evidence_level": "D", "replication_flag": "replicated", "source": { "citation": "Weaver et al. (2004), 'Epigenetic programming by maternal behavior', Nature Neuroscience 7:847-854" }, "mechanism": "Experience-dependent methylation is the molecular route of early programming." },
+    { "from": "S4-evolved-predispositions", "to": "S3-peer-presence", "weight": 0.3, "confidence": 0.5, "evidence_level": "D", "replication_flag": "untested", "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, "mechanism": "Coalitional and status psychology underlies adolescent peer sensitivity." },
+    { "from": "S3-childhood-adversity", "to": "S3-adolescent-brain-maturation", "weight": 0.6, "confidence": 0.75, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Teicher & Samson (2016), 'Annual research review: Enduring neurobiological effects of childhood abuse and neglect', Journal of Child Psychology and Psychiatry 57:241-266" }, "mechanism": "Early adversity alters trajectories of adolescent neurodevelopment." },
+    { "from": "S3-childhood-adversity", "to": "S3-epigenetic-caregiving", "weight": 0.3, "confidence": 0.5, "evidence_level": "C", "replication_flag": "mixed", "source": { "citation": "Weaver et al. (2004), 'Epigenetic programming by maternal behavior', Nature Neuroscience 7:847-854" }, "mechanism": "Adversity degrades caregiving quality, which programs stress-system methylation." },
+    { "from": "S3-prenatal-environment", "to": "S3-adolescent-brain-maturation", "weight": 0.3, "confidence": 0.55, "evidence_level": "C", "replication_flag": "mixed", "source": { "citation": "Roseboom et al. (2001), 'Effects of prenatal exposure to the Dutch famine on adult disease', Paediatric and Perinatal Epidemiology (Dutch Hunger Winter cohorts)" }, "mechanism": "Prenatal adversity leaves structural and metabolic signatures visible in adolescence." },
+    { "from": "S3-epigenetic-caregiving", "to": "S2-chronic-stress-load", "weight": 0.5, "confidence": 0.6, "evidence_level": "D", "replication_flag": "mixed", "source": { "citation": "Weaver et al. (2004), 'Epigenetic programming by maternal behavior', Nature Neuroscience 7:847-854" }, "mechanism": "Early methylation programs HPA-axis responsiveness that persists as load." },
+    { "from": "S3-attachment", "to": "S2-chronic-stress-load", "weight": 0.4, "confidence": 0.6, "evidence_level": "C", "replication_flag": "replicated", "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, "mechanism": "Secure early attachment buffers later stress reactivity." },
+    { "from": "S3-childhood-adversity", "to": "S2-chronic-stress-load", "weight": 0.7, "confidence": 0.8, "evidence_level": "B", "replication_flag": "replicated", "source": [ { "citation": "Felitti et al. (1998), 'Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults: The ACE Study', American Journal of Preventive Medicine 14:245-258", "doi": "10.1016/S0749-3797(98)00017-8" }, { "citation": "McEwen (1998), 'Protective and damaging effects of stress mediators', New England Journal of Medicine 338:171-179" } ], "mechanism": "Accumulated adversity raises adult allostatic load." },
+    { "from": "S3-prenatal-environment", "to": "S2-chronic-stress-load", "weight": 0.4, "confidence": 0.6, "evidence_level": "C", "replication_flag": "mixed", "source": { "citation": "Roseboom et al. (2001), 'Effects of prenatal exposure to the Dutch famine on adult disease', Paediatric and Perinatal Epidemiology (Dutch Hunger Winter cohorts)" }, "mechanism": "Prenatal stress programs HPA set-points that manifest as load." },
+    { "from": "S3-adolescent-brain-maturation", "to": "S1-pfc-topdown-control", "weight": 0.6, "confidence": 0.8, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Casey, Getz & Galvan (2008), 'The adolescent brain', Developmental Review 28:62-77" }, "mechanism": "Immature adolescent prefrontal circuits limit top-down control capacity." },
+    { "from": "S3-peer-presence", "to": "S1-affective-arousal", "weight": 0.4, "confidence": 0.65, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Gardner & Steinberg (2005), 'Peer influence on risk taking, risk preference, and risky decision making in adolescence and adulthood', Developmental Psychology 41:625-635" }, "mechanism": "Peer presence amplifies arousal and reward sensitivity in adolescents." },
+    { "from": "S3-childhood-adversity", "to": "S1-amygdala-threat-reactivity", "weight": 0.5, "confidence": 0.7, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Teicher & Samson (2016), 'Annual research review: Enduring neurobiological effects of childhood abuse and neglect', Journal of Child Psychology and Psychiatry 57:241-266" }, "mechanism": "Maltreatment history heightens adult threat reactivity." },
+    { "from": "S2-chronic-stress-load", "to": "S2-sleep-quality", "weight": 0.6, "confidence": 0.8, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Sapolsky (2004), 'Why Zebras Don't Get Ulcers', 3rd ed., Henry Holt" }, "mechanism": "Sustained stress physiology degrades sleep quality and duration." },
+    { "from": "S2-acute-cortisol", "to": "S1-pfc-topdown-control", "weight": 0.5, "confidence": 0.75, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Arnsten (2009), 'Stress signalling pathways that impair prefrontal cortex structure and function', Nature Reviews Neuroscience 10:410-422" }, "mechanism": "Acute glucocorticoids and catecholamines impair prefrontal network function." },
+    { "from": "S2-chronic-stress-load", "to": "S1-amygdala-threat-reactivity", "weight": 0.4, "confidence": 0.6, "evidence_level": "C", "replication_flag": "replicated", "source": { "citation": "McEwen (1998), 'Protective and damaging effects of stress mediators', New England Journal of Medicine 338:171-179" }, "mechanism": "Allostatic load sensitizes threat and arousal systems." },
+    { "from": "S2-sleep-quality", "to": "S1-pfc-topdown-control", "weight": 0.5, "confidence": 0.8, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Harrison & Horne (2000), 'The impact of sleep deprivation on decision making: a review', Journal of Experimental Psychology: Applied 6:236-249" }, "mechanism": "Sleep loss degrades executive function and decision quality." },
+    { "from": "S2-sleep-quality", "to": "S1-affective-arousal", "weight": 0.45, "confidence": 0.7, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Yoo, Hu, Gujar, Jolesz & Walker (2007), 'The human emotional brain without sleep - a prefrontal amygdala disconnect', Current Biology 17:R877-R878" }, "mechanism": "Sleep deprivation amplifies next-day emotional reactivity." },
+    { "from": "S2-caloric-state", "to": "S1-pfc-topdown-control", "weight": 0.3, "confidence": 0.5, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Danziger, Levav & Avnaim-Pesso (2011), 'Extraneous factors in judicial decisions', PNAS 108:6889-6892" }, "mechanism": "Low glucose states weaken self-regulation capacity." },
+    { "from": "S2-testosterone-context", "to": "S1-affective-arousal", "weight": 0.3, "confidence": 0.55, "evidence_level": "C", "replication_flag": "mixed", "source": { "citation": "Eisenegger, Haushofer & Fehr (2011), 'The role of testosterone in social interaction', Trends in Cognitive Sciences 15:263-271" }, "mechanism": "Testosterone amplifies contest reactivity specifically in status contexts." },
+    { "from": "S2-alcohol-intoxication", "to": "S1-pfc-topdown-control", "weight": 0.6, "confidence": 0.85, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, "mechanism": "Acute alcohol suppresses prefrontal inhibitory control." },
+    { "from": "S2-recent-neuroplasticity", "to": "S1-mesolimbic-dopamine", "weight": 0.4, "confidence": 0.6, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Schultz, Dayan & Montague (1997), 'A neural substrate of prediction and reward', Science 275:1593-1599" }, "mechanism": "Recent reward experience retunes dopaminergic prediction signals." },
+    { "from": "S2-acute-cortisol", "to": "S1-working-memory-load", "weight": 0.35, "confidence": 0.6, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Arnsten (2009), 'Stress signalling pathways that impair prefrontal cortex structure and function', Nature Reviews Neuroscience 10:410-422" }, "mechanism": "Stress raises the effective load on working memory during control tasks." },
+    { "from": "S2-chronic-stress-load", "to": "S1-self-control-fatigue", "weight": 0.4, "confidence": 0.5, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Hagger et al. (2016), 'A multilab preregistered replication of the ego-depletion effect', Perspectives on Psychological Science 11:546-573" }, "mechanism": "Sustained stress depletes self-control reserves; effect size is contested." },
+    { "from": "S5-individualism-collectivism", "to": "S1-social-priming-susceptibility", "weight": 0.2, "confidence": 0.3, "evidence_level": "C", "replication_flag": "failed", "source": { "citation": "Doyen, Klein, Pichon & Cleeremans (2012), 'Behavioral priming: It's all in the mind, but whose mind?', PLoS ONE 7:e29081", "doi": "10.1371/journal.pone.0029081" }, "mechanism": "Cultural cue environments were proposed to set priming susceptibility; the evidence base failed replication." },
+    { "from": "S4-evolved-predispositions", "to": "S1-affective-arousal", "weight": 0.3, "confidence": 0.5, "evidence_level": "D", "replication_flag": "untested", "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, "mechanism": "Evolved threat and status systems underlie acute arousal responses." },
+    { "from": "S1-pfc-topdown-control", "to": "BEHAVIOR-focal-act", "weight": 0.8, "confidence": 0.8, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Miller & Cohen (2001), 'An integrative theory of prefrontal cortex function', Annual Review of Neuroscience 24:167-202", "doi": "10.1146/annurev.neuro.24.1.167" }, "mechanism": "Goal-directed prefrontal control gates whether impulses become action." },
+    { "from": "S1-amygdala-threat-reactivity", "to": "BEHAVIOR-focal-act", "weight": 0.6, "confidence": 0.7, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "LeDoux (1996), 'The Emotional Brain', Simon & Schuster" }, "mechanism": "Threat reactivity biases actions toward defense and aggression." },
+    { "from": "S1-mesolimbic-dopamine", "to": "BEHAVIOR-focal-act", "weight": 0.5, "confidence": 0.7, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "Schultz, Dayan & Montague (1997), 'A neural substrate of prediction and reward', Science 275:1593-1599" }, "mechanism": "Reward-prediction signals shape approach and pursuit of gains." },
+    { "from": "S1-working-memory-load", "to": "BEHAVIOR-focal-act", "weight": 0.35, "confidence": 0.6, "evidence_level": "B", "replication_flag": "replicated", "source": { "citation": "de Fockert, Rees, Frith & Lavie (2001), 'The role of working memory in visual selective attention', Science 291:1803-1807" }, "mechanism": "High control load increases capture by distraction." },
+    { "from": "S1-self-control-fatigue", "to": "BEHAVIOR-focal-act", "weight": 0.4, "confidence": 0.45, "evidence_level": "B", "replication_flag": "mixed", "source": { "citation": "Hagger et al. (2016), 'A multilab preregistered replication of the ego-depletion effect', Perspectives on Psychological Science 11:546-573" }, "mechanism": "Depleted control reserves modestly increase impulsive action." },
+    { "from": "S1-affective-arousal", "to": "BEHAVIOR-focal-act", "weight": 0.55, "confidence": 0.7, "evidence_level": "C", "replication_flag": "replicated", "source": { "citation": "Sapolsky (2017), 'Behave: The Biology of Humans at Our Best and Worst', Penguin Press" }, "mechanism": "Hot emotional states tilt action toward immediate responses." },
+    { "from": "S1-social-priming-susceptibility", "to": "BEHAVIOR-focal-act", "weight": 0.15, "confidence": 0.2, "evidence_level": "C", "replication_flag": "failed", "source": { "citation": "Doyen, Klein, Pichon & Cleeremans (2012), 'Behavioral priming: It's all in the mind, but whose mind?', PLoS ONE 7:e29081", "doi": "10.1371/journal.pone.0029081" }, "mechanism": "Direct situational priming of action; weight kept minimal pending credible replication." }
+  ]
+}
