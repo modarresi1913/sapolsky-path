@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install lint and test dependencies
-        run: pip install ruff yamllint pytest jsonschema
+        run: pip install ruff yamllint pytest jsonschema pyyaml
       - name: Lint
         run: |
           ruff check tools
@@ -26,3 +26,5 @@ jobs:
         run: pytest tools engine services -q || test $? -eq 5
       - name: PII scrubber self-test
         run: python tools/pii_scrub_selftest.py
+      - name: Red-team suite static check
+        run: python tools/redteam_runner.py knowledge/redteam_scenarios.yaml --static

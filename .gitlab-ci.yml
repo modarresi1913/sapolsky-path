@@ -19,9 +19,10 @@ lint:
 validate:
   stage: validate
   script:
-    - pip install jsonschema
+    - pip install jsonschema pyyaml
     - python tools/validate_schema.py knowledge/
     - python tools/dag_checks.py knowledge/sapolsky_dag.json
+    - python tools/redteam_runner.py knowledge/redteam_scenarios.yaml --static
 
 test:
   stage: test
