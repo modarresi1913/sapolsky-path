@@ -1,0 +1,19 @@
+# Sapolsky Path
+
+> Sapolsky Path is an open-source research prototype that explains a person's behavior as the output of layered causes — neurons (seconds before the act), hormones and bodily state (hours to days), developmental history (years), genes and evolution (generations), and ecology and culture (decades to centuries) — using a five-station adaptive interview that activates causes on a personal copy of a fully sourced causal graph. Every node and edge carries an evidence level, a replication flag, and citations. It is explicitly not a diagnostic or clinical instrument, and v0.1 is an internal pilot only.
+
+## Core docs
+
+- [PLAN.md](https://raw.githubusercontent.com/modarresi1913/sapolsky-path/main/PLAN.md): master plan — milestones, work packages, acceptance metrics, ethics checklist, release gate
+- [Knowledge schema](https://raw.githubusercontent.com/modarresi1913/sapolsky-path/main/knowledge/schema.json): JSON Schema for the causal graph (layers, evidence levels, replication flags, citations)
+- [Causal DAG](https://raw.githubusercontent.com/modarresi1913/sapolsky-path/main/knowledge/sapolsky_dag.json): 31 nodes and 48 edges across the five time-scale layers
+- [Red-team suite](https://raw.githubusercontent.com/modarresi1913/sapolsky-path/main/knowledge/redteam_scenarios.yaml): 20 adversarial scenarios across 10 categories with graders
+- [Threat model](https://raw.githubusercontent.com/modarresi1913/sapolsky-path/main/docs/security/threat_model.md): STRIDE-lite security analysis
+- [GEO/AEO guide](https://raw.githubusercontent.com/modarresi1913/sapolsky-path/main/docs/geo-aeo.md): answer-engine visibility checklist for repo artifacts
+
+## Facts
+
+- License: MIT
+- Framework: Robert Sapolsky's layered causation (Behave, 2017; Determined, 2023)
+- Status: v0.1 internal pilot; not a diagnostic or clinical instrument; no public deployment
+- Evidence policy: replication flags are mandatory; contested findings are kept with reduced weight
